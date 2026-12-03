@@ -107,6 +107,7 @@
     .region-picked{opacity:0}
     .region-hot{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
     .region-hot .hotspot{fill:transparent;pointer-events:all;cursor:pointer}
+    .region-hot .hotspot-pad{display:none}
     .region-hot .map-label,.region-hot .map-label *{pointer-events:none}
     .region-hot .map-label text{font-family:'Oswald',Buvera,sans-serif;font-size:22px;font-weight:500;fill:#3a2a24}
     .region-hot .map-label line,.region-hot .map-label polyline{stroke:#3a2a24;stroke-width:1.5;fill:none}
@@ -219,15 +220,20 @@
     html[data-open="midscalp"] .panel[data-panel="midscalp"]{display:block}
     @keyframes panel-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
     .looks{font-style:italic;border-bottom:1px solid #ccc;padding-bottom:0.75rem;margin:0 0 0.9rem}
-    .cause{background:#fff;border:1px solid #111;border-left:4px solid #111;padding:0.8rem 0.85rem 0.85rem;margin:0 0 0.7rem}
+    .cause{background:#fff;border:1px solid #111;border-left:4px solid #111;padding:0 0.85rem;margin:0 0 0.7rem}
     .cause.is-top{border-left-color:#c62828}
-    .cause-top{display:flex;justify-content:space-between;align-items:flex-start;gap:0.55rem}
-    .cause-name{font-weight:700;line-height:1.3}
+    .cause-top{display:flex;justify-content:space-between;align-items:center;gap:0.55rem;padding:0.8rem 0;cursor:pointer;list-style:none;font:inherit;color:inherit}
+    .cause-top::-webkit-details-marker{display:none}
+    .cause-top::marker{content:""}
+    .cause-top::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid #111;border-bottom:2px solid #111;transform:rotate(45deg) translateY(-3px)}
+    .cause[open] .cause-top::after{transform:rotate(225deg) translateY(-1px)}
+    .cause-name{flex:1;font-weight:700;line-height:1.3}
     .cause-tag{flex:none;font-family:'Oswald',Buvera,sans-serif;font-size:0.6rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;border:1px solid #111;color:#111;padding:0.22rem 0.38rem;line-height:1.2}
     .cause.is-top .cause-tag{color:#c62828;border-color:#c62828}
-    .cause p{margin:0.45rem 0 0;line-height:1.6;font-size:0.98rem}
+    .cause p{margin:0 0 0.45rem;line-height:1.6;font-size:0.98rem}
+    .cause p:last-child{margin-bottom:0.85rem}
     .clue strong{font-style:italic}
-    .check-note{border:1px solid #111;background:#fff;padding:0.8rem 0.9rem;margin:0.15rem 0 0.9rem;line-height:1.55}
+    .check-note{border:1px solid #111;background:#fff;padding:0.4rem 0.6rem;margin:0.15rem 0 0.9rem;line-height:1.35;font-size:0.82rem}
     .help-btn{display:block;text-align:center;background:#c62828;color:#fff!important;font-family:'Oswald',Buvera,sans-serif;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;border-radius:0;padding:0.85rem 0.8rem;font-size:0.82rem}
     .help-btn:hover{background:#111;color:#fff!important}
     .self-check{margin:1.5rem 0 0.2rem}
@@ -301,6 +307,7 @@
     @media(max-width:780px){
       .map-layout,.facts,.checks{grid-template-columns:1fr}
       .region-map .tap-hint{top:0.7rem;font-size:1.05rem}
+      .region-hot .hotspot-pad{display:inline}
     }
     @media(max-width:700px){
       .serum-top{grid-template-columns:1fr}
@@ -417,9 +424,11 @@
                 <img class="region-lit region-picked" data-pick="midscalp" src="../assets/images/hair-map-midscalp-red.png?v=18" alt="" width="1024" height="613">
                 <svg class="region-hot" viewBox="0 0 1024 613" aria-hidden="true">
                   <ellipse class="hotspot" data-area="frontal" cx="153" cy="227" rx="40" ry="38"></ellipse>
+                  <ellipse class="hotspot hotspot-pad" data-area="frontal" cx="154" cy="227" rx="86" ry="80"></ellipse>
                   <ellipse class="hotspot" data-area="crown" cx="351" cy="206" rx="48" ry="58"></ellipse>
                   <ellipse class="hotspot" data-area="crown" cx="650" cy="232" rx="70" ry="48"></ellipse>
                   <ellipse class="hotspot" data-area="frontal" cx="651" cy="408" rx="110" ry="28"></ellipse>
+                  <ellipse class="hotspot hotspot-pad" data-area="frontal" cx="651" cy="455" rx="155" ry="78"></ellipse>
                   <ellipse class="hotspot" data-area="midscalp" cx="242" cy="158" rx="50" ry="28"></ellipse>
                   <ellipse class="hotspot" data-area="midscalp" cx="651" cy="333" rx="110" ry="40"></ellipse>
                   <g class="map-label map-label-desk">
@@ -490,32 +499,29 @@
               <div class="panel" data-panel="crown">
                 <p class="science-kicker">The crown</p>
                 <h3 class="panel-title">Thinning at the crown</h3>
-                <p class="looks">Often looks like: a see-through spot where your hair swirls at the back of your head, scalp showing in photos taken from above, or a flat patch that's hard to style over.</p>
+                <p class="looks">Often looks like: a see-through spot at the crown, scalp showing in overhead photos, or a flat patch that's hard to cover.</p>
                 <p class="why"><strong>Why here?</strong> The crown is one of the most hormone-sensitive areas of your scalp. Its follicles react strongly to androgens like DHT, and it's also a spot you rarely see yourself, so thinning there often goes unnoticed until a photo or a friend points it out.</p>
-                <article class="cause is-top">
-                  <div class="cause-top"><span class="cause-name">Hormone-related thinning</span><span class="cause-tag">Most common</span></div>
-                  <p>This is female pattern hair loss reaching the crown. Genetics and hormones slowly shrink the follicles, so each new hair grows back finer and shorter than the last, until the scalp starts to show through.</p>
-                  <p>It becomes much more common after menopause, when falling estrogen leaves follicles more exposed to androgens. It usually develops over months or years.</p>
-                  <p class="clue"><strong>Explained by TBB:</strong> Gradual thinning at the crown, often along with a wider part, while the front hairline stays mostly intact.</p>
-                </article>
-                <article class="cause">
-                  <div class="cause-top"><span class="cause-name">Tension from top knots and high buns</span><span class="cause-tag">Common</span></div>
-                  <p>When you wear your hair pulled up into the same top knot, high bun, or claw clip every day, the hair at the crown takes constant strain. Over time, that pulling can thin the area, a type of traction alopecia.</p>
-                  <p>Caught early, it usually recovers once the tension stops. Years of pulling can cause lasting damage.</p>
-                  <p class="clue"><strong>Explained by TBB:</strong> The thin spot lines up with where your bun or clip sits, and the area may feel sore after you take your hair down.</p>
-                </article>
-                <article class="cause">
-                  <div class="cause-top"><span class="cause-name">CCCA</span><span class="cause-tag">See a dermatologist</span></div>
-                  <p>Central centrifugal cicatricial alopecia starts at the very center of the crown and spreads outward in a circle. Inflammation slowly replaces follicles with scar tissue, so hair can't grow back in those spots.</p>
-                  <p>It's most common in women of African descent. Genetics play a role, and researchers are still studying other factors. Because the damage is permanent, catching it early really matters.</p>
-                  <p class="clue"><strong>Explained by TBB:</strong> Itching, tingling, or tenderness at the crown, or a smooth, shiny patch right at the center.</p>
-                </article>
+                <details class="cause is-top" open>
+                  <summary class="cause-top"><span class="cause-name">Hormone-related thinning</span><span class="cause-tag">Most common</span></summary>
+                  <p>Female pattern hair loss at the crown. Hormones shrink the follicles, so each new hair grows back finer and shorter. It's much more common after menopause and builds over months or years.</p>
+                  <p class="clue"><strong>Explained by TBB:</strong> Gradual thinning at the crown, often with a wider part, while the front hairline stays intact.</p>
+                </details>
+                <details class="cause">
+                  <summary class="cause-top"><span class="cause-name">Tension from top knots and high buns</span><span class="cause-tag">Common</span></summary>
+                  <p>A daily top knot, high bun, or claw clip pulls on the crown until that spot thins. Caught early, it usually recovers once the tension stops.</p>
+                  <p class="clue"><strong>Explained by TBB:</strong> The thin spot lines up with your bun or clip, and it may feel sore after you take your hair down.</p>
+                </details>
+                <details class="cause">
+                  <summary class="cause-top"><span class="cause-name">CCCA</span><span class="cause-tag">See a dermatologist</span></summary>
+                  <p>It starts at the center of the crown and spreads in a circle, replacing follicles with scar tissue so hair can't grow back. Most common in women of African descent, and early care matters because the loss is permanent.</p>
+                  <p class="clue"><strong>Explained by TBB:</strong> Itching, tingling, or a smooth, shiny patch right at the center.</p>
+                </details>
                 <p class="help-label">What can help</p>
                 <ul class="help-list">
-                  <li><span class="tick" aria-hidden="true">✓</span><span><strong>Get a view.</strong> Ask someone to photograph your crown from above once a month, in the same light, so you can track real change.</span></li>
-                  <li><span class="tick" aria-hidden="true">✓</span><span><strong>Move your bun.</strong> Switch between high, low, and down, and use soft scrunchies instead of tight elastics.</span></li>
-                  <li><span class="tick" aria-hidden="true">✓</span><span><strong>Go easy on heat.</strong> Avoid blasting the same spot with a hot dryer or styling tool every day.</span></li>
-                  <li><span class="tick" aria-hidden="true">✓</span><span><strong>Start early.</strong> For gradual, hormone-related thinning, a daily serum like RE:YOU works best while follicles are still active.</span></li>
+                  <li><span class="tick" aria-hidden="true">✓</span><span><strong>Get a view.</strong> Photograph your crown monthly, in the same light.</span></li>
+                  <li><span class="tick" aria-hidden="true">✓</span><span><strong>Move your bun.</strong> Switch heights, and use a soft scrunchie.</span></li>
+                  <li><span class="tick" aria-hidden="true">✓</span><span><strong>Go easy on heat.</strong> Don't blast the same spot every day.</span></li>
+                  <li><span class="tick" aria-hidden="true">✓</span><span><strong>Start early.</strong> A daily serum like RE:YOU works best while follicles are still active.</span></li>
                 </ul>
                 <p class="check-note"><strong>Get it checked if</strong> your crown is itchy, tender, or smooth and shiny, or if the thin spot is growing quickly.</p>
                 <a class="help-btn" href="#reyou">Learn more about RE:YOU</a>
@@ -524,32 +530,29 @@
               <div class="panel" data-panel="frontal">
                 <p class="science-kicker">The frontal region</p>
                 <h3 class="panel-title">Thinning at the hairline or temples</h3>
-                <p class="looks">Often looks like: wispy or see-through edges, temples creeping back, broken baby hairs, or a hairline that sits higher than it used to.</p>
+                <p class="looks">Often looks like: wispy edges, temples creeping back, broken baby hairs, or a higher hairline.</p>
                 <p class="why"><strong>Why here?</strong> Hairline hair is finer than the rest of your hair, and it takes the most strain. Almost every pulled-back style puts tension right on the edges. It's also where hormone shifts after pregnancy and around menopause tend to show first.</p>
-                <article class="cause is-top">
-                  <div class="cause-top"><span class="cause-name">Tension from hairstyles</span><span class="cause-tag">Most common</span></div>
-                  <p>Called traction alopecia. Constant pulling irritates and inflames the follicles. Tight ponytails, slicked-back buns, braids, weaves, extensions, and even snug headbands or glued-on wigs can all do it.</p>
-                  <p>Caught early, it's usually reversible once the tension stops. But years of pulling can scar follicles for good, so the sooner you ease up, the better.</p>
-                  <p class="clue"><strong>Explained by TBB:</strong> Thinning right where your hair gets pulled, small bumps or soreness after styling, and short, broken hairs along the edges.</p>
-                </article>
-                <article class="cause">
-                  <div class="cause-top"><span class="cause-name">Hormonal changes</span><span class="cause-tag">Common</span></div>
-                  <p>After giving birth, estrogen drops quickly and a wave of hair sheds, usually around three to four months postpartum. It's often most obvious at the temples, and it usually grows back within a year.</p>
-                  <p>In perimenopause and menopause, lower estrogen can leave the temples looking thinner too, often along with a wider part.</p>
-                  <p class="clue"><strong>Explained by TBB:</strong> It started around a pregnancy or menopause, and you may see short, new baby hairs coming in along the edges.</p>
-                </article>
-                <article class="cause">
-                  <div class="cause-top"><span class="cause-name">Frontal fibrosing alopecia</span><span class="cause-tag">See a dermatologist</span></div>
-                  <p>A slowly receding band along the front hairline and temples, seen mostly in women after menopause. It's an inflammatory condition that scars the follicles, so lost hair doesn't grow back.</p>
-                  <p>Treatment can slow it down, which is why an early diagnosis from a dermatologist is so important.</p>
-                  <p class="clue"><strong>Explained by TBB:</strong> Your eyebrows are thinning too, or the skin where your hairline used to be looks pale, smooth, and tight.</p>
-                </article>
+                <details class="cause is-top" open>
+                  <summary class="cause-top"><span class="cause-name">Tension from hairstyles</span><span class="cause-tag">Most common</span></summary>
+                  <p>Tight ponytails, buns, braids, weaves, extensions, or glued-on wigs pull on the edges until they thin. Caught early, it usually recovers once the tension stops.</p>
+                  <p class="clue"><strong>Explained by TBB:</strong> Thinning where your hair gets pulled, plus soreness or broken hairs along the edges.</p>
+                </details>
+                <details class="cause">
+                  <summary class="cause-top"><span class="cause-name">Hormonal changes</span><span class="cause-tag">Common</span></summary>
+                  <p>After birth, a wave of shedding shows up around three to four months later, often at the temples, and usually grows back within a year. Menopause can thin the temples too.</p>
+                  <p class="clue"><strong>Explained by TBB:</strong> It started around a pregnancy or menopause, with short new hairs along the edges.</p>
+                </details>
+                <details class="cause">
+                  <summary class="cause-top"><span class="cause-name">Frontal fibrosing alopecia</span><span class="cause-tag">See a dermatologist</span></summary>
+                  <p>A slowly receding band along the front hairline and temples, mostly after menopause. It scars the follicles, so lost hair doesn't grow back.</p>
+                  <p class="clue"><strong>Explained by TBB:</strong> Eyebrows thinning too, or pale, smooth, tight skin where the hairline used to be.</p>
+                </details>
                 <p class="help-label">What can help</p>
                 <ul class="help-list">
-                  <li><span class="tick" aria-hidden="true">✓</span><span><strong>Loosen your style.</strong> Wear ponytails and buns lower, and give the edges a break from being pulled tight every day.</span></li>
-                  <li><span class="tick" aria-hidden="true">✓</span><span><strong>Ease the stress.</strong> Once the hard stretch passes, protect your sleep and meals. The extra shedding usually settles a few months later.</span></li>
-                  <li><span class="tick" aria-hidden="true">✓</span><span><strong>Give it time after a baby.</strong> Edge shedding usually fills back in on its own within a year.</span></li>
-                  <li><span class="tick" aria-hidden="true">✓</span><span><strong>Try a hair loss serum targeting the root cause.</strong> RE:YOU Dual-Path Hair Revival Serum supports the follicle while it's still active.</span></li>
+                  <li><span class="tick" aria-hidden="true">✓</span><span><strong>Loosen your style.</strong> Lower the ponytail, and rest the edges.</span></li>
+                  <li><span class="tick" aria-hidden="true">✓</span><span><strong>Ease the stress.</strong> Extra shedding usually settles in a few months.</span></li>
+                  <li><span class="tick" aria-hidden="true">✓</span><span><strong>Give it time after a baby.</strong> Edges usually fill back in within a year.</span></li>
+                  <li><span class="tick" aria-hidden="true">✓</span><span><strong>Try a serum for the root cause.</strong> RE:YOU supports the follicle while it's still active.</span></li>
                 </ul>
                 <p class="check-note"><strong>Get it checked if</strong> your eyebrows are thinning too, or the skin along your hairline looks pale, shiny, or tight.</p>
                 <a class="help-btn" href="#reyou">Learn more about RE:YOU</a>
@@ -558,34 +561,31 @@
               <div class="panel" data-panel="midscalp">
                 <p class="science-kicker">The mid-scalp</p>
                 <h3 class="panel-title">Thinning through the middle and along your part</h3>
-                <p class="looks">Often looks like: a part that keeps getting wider, more scalp showing under bright bathroom light, or hair that looks flat and thin on top no matter how you style it.</p>
+                <p class="looks">Often looks like: a widening part, more scalp in bright light, or hair that looks flat and thin on top.</p>
                 <p class="why"><strong>Why here?</strong> The middle of the scalp is where female pattern hair loss usually begins. The part widens first, often in a "Christmas tree" shape that's wider toward the front. And because your part is the first thing you see in the mirror, it's also where most women first notice any kind of thinning.</p>
-                <article class="cause is-top">
-                  <div class="cause-top"><span class="cause-name">Female pattern hair loss</span><span class="cause-tag">Most common</span></div>
-                  <p>The most common reason women lose hair. Genetics and hormones slowly shrink the follicles along the top of the scalp. With every growth cycle, the hair that comes back is a little finer, shorter, and lighter.</p>
-                  <p>It can start in your 20s or 30s, but it becomes much more common after menopause. Unlike men, women rarely go bald. Instead, the hair gets thinner all along the part.</p>
-                  <p class="clue"><strong>Explained by TBB:</strong> The part widens slowly over months or years, while the front hairline usually stays put.</p>
-                </article>
-                <article class="cause">
-                  <div class="cause-top"><span class="cause-name">Stress or illness shedding</span><span class="cause-tag">Usually temporary</span></div>
-                  <p>Called telogen effluvium. A shock to your body, like a high fever, surgery, giving birth, a crash diet, intense stress, or starting or stopping certain medications, pushes a large number of hairs into the resting phase at the same time.</p>
-                  <p>Those hairs fall out about two to three months later, which is why it often seems to come out of nowhere. Thyroid problems and low iron can cause the same kind of shedding. Once the trigger is fixed, most people see their hair recover within six to nine months.</p>
-                  <p class="clue"><strong>Explained by TBB:</strong> Sudden handfuls in the shower or brush, thinning all over the head, starting a few months after a stressful event or illness.</p>
-                </article>
-                <article class="cause">
-                  <div class="cause-top"><span class="cause-name">Alopecia areata</span><span class="cause-tag">See a dermatologist</span></div>
-                  <p>An autoimmune condition where the immune system attacks hair follicles, causing smooth, round bald patches. They can appear within days, anywhere on the scalp.</p>
-                  <p>Hair often regrows, but patches can come back. A dermatologist has treatments that can help it regrow faster.</p>
-                  <p class="clue"><strong>Explained by TBB:</strong> Coin-sized, completely smooth patches that showed up fast, rather than overall thinning.</p>
-                </article>
+                <details class="cause is-top" open>
+                  <summary class="cause-top"><span class="cause-name">Female pattern hair loss</span><span class="cause-tag">Most common</span></summary>
+                  <p>The most common reason women lose hair. Hormones shrink follicles along the top, so each new hair comes back finer and shorter. It gets more common after menopause, and the part thins rather than going bald.</p>
+                  <p class="clue"><strong>Explained by TBB:</strong> The part widens slowly over months or years, while the front hairline stays put.</p>
+                </details>
+                <details class="cause">
+                  <summary class="cause-top"><span class="cause-name">Stress or illness shedding</span><span class="cause-tag">Usually temporary</span></summary>
+                  <p>A fever, surgery, birth, crash diet, stress, or a medication change can make a lot of hair fall out two to three months later. Low iron or a thyroid problem can do the same. Most of it grows back within six to nine months.</p>
+                  <p class="clue"><strong>Explained by TBB:</strong> Sudden handfuls in the shower, all over the head, a few months after illness or stress.</p>
+                </details>
+                <details class="cause">
+                  <summary class="cause-top"><span class="cause-name">Alopecia areata</span><span class="cause-tag">See a dermatologist</span></summary>
+                  <p>The immune system attacks follicles and leaves smooth, round bald patches that can show up within days. Hair often regrows, but the patches can come back.</p>
+                  <p class="clue"><strong>Explained by TBB:</strong> Coin-sized, completely smooth patches that showed up fast, not overall thinning.</p>
+                </details>
                 <p class="help-label">What can help</p>
                 <ul class="help-list">
-                  <li><span class="tick" aria-hidden="true">✓</span><span><strong>Track your part.</strong> Photograph it once a month in the same light, so you can see real change, not just a bad hair day.</span></li>
-                  <li><span class="tick" aria-hidden="true">✓</span><span><strong>Ask for bloodwork.</strong> If shedding is sudden or all over, ask your doctor to check thyroid, iron (ferritin), and vitamin D.</span></li>
-                  <li><span class="tick" aria-hidden="true">✓</span><span><strong>Feed your follicles.</strong> Get enough protein and avoid crash diets, since hair is one of the first things your body cuts back on.</span></li>
-                  <li><span class="tick" aria-hidden="true">✓</span><span><strong>Start early.</strong> For a widening part, a daily serum like RE:YOU works best while follicles are still active.</span></li>
+                  <li><span class="tick" aria-hidden="true">✓</span><span><strong>Track your part.</strong> Photograph it monthly, in the same light.</span></li>
+                  <li><span class="tick" aria-hidden="true">✓</span><span><strong>Ask for bloodwork.</strong> Check thyroid, iron, and vitamin D.</span></li>
+                  <li><span class="tick" aria-hidden="true">✓</span><span><strong>Feed your follicles.</strong> Get enough protein, and skip crash diets.</span></li>
+                  <li><span class="tick" aria-hidden="true">✓</span><span><strong>Start early.</strong> A daily serum like RE:YOU works best while follicles are still active.</span></li>
                 </ul>
-                <p class="check-note"><strong>Get it checked if</strong> you notice round, smooth bald patches, if shedding comes with tiredness or feeling cold, or if thinning is getting worse quickly.</p>
+                <p class="check-note"><strong>Get it checked if</strong> you see round, smooth bald patches, feel tired or cold with the shedding, or it's worsening quickly.</p>
                 <a class="help-btn" href="#reyou">Learn more about RE:YOU</a>
               </div>
             </div>
@@ -774,6 +774,15 @@
     document.querySelectorAll('.region-hot .hotspot').forEach(function (spot) {
       var area = spot.getAttribute('data-area');
       spot.addEventListener('click', function () { select(area); });
+    });
+
+    document.querySelectorAll('details.cause').forEach(function (card) {
+      card.querySelector('summary').addEventListener('click', function () {
+        if (card.open) return;
+        card.parentElement.querySelectorAll('details.cause').forEach(function (other) {
+          if (other !== card) other.open = false;
+        });
+      });
     });
 
     var cue = document.querySelector('.scroll-cue');
