@@ -289,8 +289,11 @@
     .review-cta:hover{background:#991f1f;color:#fff!important}
     .buyer-reviews .section-heading{margin-top:1.75rem}
     .review-scatter{display:flex;flex-direction:column;align-items:center;gap:0.35rem;padding:0.55rem 0.15rem 0.15rem}
-    .review-shot{width:78%;margin:0;background:#fff;padding:0.4rem;border:1px solid #f0e4e2;box-shadow:0 10px 22px rgba(90,28,28,0.12)}
+    .review-shot{display:block;width:78%;margin:0;background:#fff;padding:0.4rem;border:1px solid #f0e4e2;box-shadow:0 10px 22px rgba(90,28,28,0.12);cursor:zoom-in;font:inherit;color:inherit;text-align:left}
     .review-shot img{display:block;width:100%;height:auto}
+    .review-zoom{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:1.25rem;background:rgba(17,17,17,.72)}
+    .review-zoom[hidden]{display:none}
+    .review-zoom img{display:block;max-width:min(920px,100%);max-height:88vh;width:auto;height:auto;background:#fff;box-shadow:0 18px 44px rgba(0,0,0,.4);cursor:zoom-out}
     .tilt-left{transform:rotate(-2.6deg);align-self:flex-start;margin-left:1%}
     .tilt-right{transform:rotate(2.2deg);align-self:flex-end;width:76%;margin-right:1%}
     .tilt-soft{transform:rotate(-1.1deg);width:80%}
@@ -660,7 +663,7 @@
               </tr>
               <tr>
                 <th scope="row"><a href="https://getreyou.com/pages/science?path_source=causes-of-hair-loss&amp;utm_source=tbb#clinical-trial" target="_blank" rel="sponsored noopener noreferrer">Tested head-to-head against minoxidil</a></th>
-                <td>A 190-person, double-blind study. According to the brand, users saw 50% more hair growth at 90 days.</td>
+                <td>A 190-person, double-blind study. Users saw 50% more hair growth at 90 days.</td>
               </tr>
               <tr>
                 <th scope="row">Once a day</th>
@@ -677,15 +680,18 @@
         <section class="buyer-reviews" aria-label="Customer reviews">
           <h2 class="section-heading">TBB found RE:YOU's customers. Here's what they wrote.</h2>
           <div class="review-scatter">
-            <figure class="review-shot tilt-left">
+            <button type="button" class="review-shot tilt-left" aria-label="Expand review from Roxanne Vasquez">
               <img src="../assets/images/review-roxanne.png" alt="Verified review from Roxanne Vasquez, Best purchase I've ever made: fuller hair and much less hair in her brush after one month.">
-            </figure>
-            <figure class="review-shot tilt-right">
+            </button>
+            <button type="button" class="review-shot tilt-right" aria-label="Expand review from Mary Grace Velasco">
               <img src="../assets/images/review-mary-grace.png" alt="Verified review from Mary Grace Velasco, Getting my hair back, with before and after photos of the back of her head.">
-            </figure>
-            <figure class="review-shot tilt-soft">
+            </button>
+            <button type="button" class="review-shot tilt-soft" aria-label="Expand review from April Reed">
               <img src="../assets/images/review-april-reed.png" alt="Verified review from April Reed, 30 days and its working, with before and after photos of her hairline.">
-            </figure>
+            </button>
+          </div>
+          <div class="review-zoom" hidden>
+            <img alt="">
           </div>
           <a class="review-cta" href="https://getreyou.com/products/dual-path-hair-revival-serum?path_source=causes-of-hair-loss&amp;utm_source=tbb" target="_blank" rel="sponsored noopener noreferrer">Check out RE:YOU</a>
         </section>
@@ -775,6 +781,23 @@
       var area = spot.getAttribute('data-area');
       spot.addEventListener('click', function () { select(area); });
     });
+
+    var zoom = document.querySelector('.review-zoom');
+    if (zoom) {
+      var zoomImg = zoom.querySelector('img');
+      document.querySelectorAll('.review-shot').forEach(function (shot) {
+        shot.addEventListener('click', function () {
+          var img = shot.querySelector('img');
+          zoomImg.src = img.getAttribute('src');
+          zoomImg.alt = img.alt;
+          zoom.hidden = false;
+        });
+      });
+      zoom.addEventListener('click', function () { zoom.hidden = true; });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') zoom.hidden = true;
+      });
+    }
 
     document.querySelectorAll('details.cause').forEach(function (card) {
       card.querySelector('summary').addEventListener('click', function () {
