@@ -73,7 +73,7 @@ body{visibility:hidden;opacity:0;transition:opacity 0.3s ease;font-family:Georgi
 .ad-side-wrap{position:fixed;top:1.5rem;width:160px;z-index:2}
 .blog-rec-inline{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
 html{scroll-behavior:smooth}
-#reyou,#nutrafol,#actacre,#divi,#rogaine{scroll-margin-top:110px}
+#reyou,#nutrafol,#actacre,#divi,#rogaine{scroll-margin-top:150px}
 @media(max-width:768px){
   .blog-rec-inline{grid-template-columns:1fr}
   .ad-side-wrap,.ad-side-mobile-wrap,#ad-pacagen-placeholder,.ad-white-section{display:none!important}
@@ -328,7 +328,7 @@ section .product-pick h3.product-pick-title{border-bottom:none;padding-bottom:0;
           <div>
             <h3 class="product-pick-title">Act+Acre Stem Cell Scalp Serum</h3>
           </div>
-          <a class="product-pick-buy" href="https://actandacre.com/products/cold-processed-stem-cell-scalp-serum" target="_blank" rel="noopener noreferrer">Buy Now</a>
+          <a class="product-pick-buy" href="https://actandacre.com/products/apple-stem-cell-serum" target="_blank" rel="noopener noreferrer">Buy Now</a>
         </div>
         <div class="product-pick-media">
           <img class="contain" src="../assets/images/act-acre-stem-cell-serum.png" alt="Act+Acre Cold Processed Stem Cell Scalp Serum bottle with dropper">
@@ -511,9 +511,10 @@ section .product-pick h3.product-pick-title{border-bottom:none;padding-bottom:0;
         if (!target) return;
         e.preventDefault();
         e.stopImmediatePropagation();
-        var headerOffset = 90;
+        var header = document.querySelector('.site-header-wrap');
+        var headerOffset = (header ? header.getBoundingClientRect().height : 110) + 24;
         var top = target.getBoundingClientRect().top + window.pageYOffset - headerOffset;
-        window.scrollTo({ top: top, behavior: 'smooth' });
+        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
       });
     });
 
