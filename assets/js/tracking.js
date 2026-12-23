@@ -544,15 +544,11 @@ whop.track("page");
         properties: { outbound_url: url },
       });
     }
-    var pendingWin = newTab ? window.open("", "_blank") : null;
-    if (pendingWin) pendingWin.opener = null;
-    setTimeout(function () {
-      if (pendingWin) {
-        pendingWin.location.href = finalUrl;
-      } else {
-        window.location.href = finalUrl;
-      }
-    }, 200);
+    if (newTab) {
+      window.open(finalUrl, "_blank");
+      return false;
+    }
+    window.location.href = finalUrl;
     return false;
   }
   window.f = handleOwnedClick;
@@ -579,29 +575,21 @@ whop.track("page");
           },
         });
 
-        // Let modified clicks (new tab, etc.) proceed, with params already on the href.
+        link.href = finalUrl;
+        // New-tab / modified clicks: let the browser open the real URL.
         if (
+          link.target === "_blank" ||
           e.metaKey ||
           e.ctrlKey ||
           e.shiftKey ||
           e.altKey ||
           e.button !== 0
         ) {
-          link.href = finalUrl;
           break;
         }
 
         e.preventDefault();
-        var pendingWin =
-          link.target === "_blank" ? window.open("", "_blank") : null;
-        if (pendingWin) pendingWin.opener = null;
-        setTimeout(function () {
-          if (pendingWin) {
-            pendingWin.location.href = finalUrl;
-          } else {
-            window.location.href = finalUrl;
-          }
-        }, 200);
+        window.location.href = finalUrl;
         break;
       }
     }
