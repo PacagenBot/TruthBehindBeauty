@@ -534,7 +534,7 @@ whop.track("page");
     return null;
   }
 
-  function handleOwnedClick(url) {
+  function handleOwnedClick(url, newTab) {
     var match = matchOutbound(url);
     var finalUrl = appendCvgParams(url);
     if (match) {
@@ -544,8 +544,14 @@ whop.track("page");
         properties: { outbound_url: url },
       });
     }
+    var pendingWin = newTab ? window.open("", "_blank") : null;
+    if (pendingWin) pendingWin.opener = null;
     setTimeout(function () {
-      window.location.href = finalUrl;
+      if (pendingWin) {
+        pendingWin.location.href = finalUrl;
+      } else {
+        window.location.href = finalUrl;
+      }
     }, 200);
     return false;
   }
